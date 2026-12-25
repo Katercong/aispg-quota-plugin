@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "AISPG quota monitor",
+    "description": "Estimates daily remaining AISPG reference quota from schedulable accounts, with a right-pane breakdown, account status, and a Pacific-time midnight reset countdown."
+  }
+}

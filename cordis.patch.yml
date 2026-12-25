@@ -3,6 +3,7 @@
       name: dsh-aispg-quota-widget
       config:
         baseURL: https://chen.fengyunshaohua.us.ci:8443
+        apiKeyEnv: AISTUDIO_API_KEY
         pollMs: 15000
         quotas:
           gemini-4-neon: 50

@@ -2,14 +2,18 @@
   "name": "dsh-aispg-quota-widget",
   "version": "0.2.0",
   "private": true,
-  "description": "AISPG 每日剩余模型额度监控：读取新版 /api/status，按账号用量估算，支持自动刷新、右栏明细与持久化设置",
   "type": "module",
+  "description": "AISPG 每日参考额度监控：按可调度账号估算余量，提供右栏明细、换日倒计时与可见性感知轮询",
   "main": "index.mjs",
+  "engines": {
+    "dsh": "^0.3.0-rc.1"
+  },
   "exports": {
     ".": "./index.mjs",
+    "./client": "./client.js",
     "./common.js": "./lib/common.js",
-    "./widget.js": "./assets/widget.js",
-    "./client": "./client.js"
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
   },
   "dsh": {
     "bundle": {
@@ -17,20 +21,26 @@
     },
     "client": {
       "platform": "web",
-      "inject": []
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
     }
   },
+  "icon": "icon.svg",
   "files": [
     "index.mjs",
     "client.js",
     "cordis.patch.yml",
-    "lib",
-    "assets/widget.js",
-    "assets/legacy-widget.js",
-    "assets/legacy-index.mjs",
+    "lib/*.js",
+    "locale/*.json",
     "icon.svg",
     "README.md"
   ],
-  "icon": "icon.svg",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
   "license": "MIT"
 }

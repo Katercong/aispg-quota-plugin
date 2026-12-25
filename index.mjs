@@ -1,6 +1,13 @@
+import { apply, createHostService } from './lib/host.js'
+
 export const name = 'aispg-quota-widget'
-export const inject = ['webServer']
+export const inject = {
+  webServer: { required: false },
+  credentials: { required: false },
+  configEditor: { required: false },
+  connection: { required: false },
+}
 export { DEFAULT_POLL_MS, DEFAULT_QUOTAS, SITE_URL } from './lib/common.js'
-import {apply as install} from './lib/host.js'
-export function apply(ctx,config){install(ctx,config)}
-export default {name,inject,apply}
+export { apply, createHostService }
+
+export default { name, inject, apply }
