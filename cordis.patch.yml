@@ -1,0 +1,11 @@
+- insert:
+    - id: aispg-quota-widget
+      name: dsh-aispg-quota-widget
+      config:
+        baseURL: https://chen.fengyunshaohua.us.ci:8443
+        pollMs: 15000
+        quotas:
+          gemini-4-neon: 50
+          gemini-4-hydrogen: 100
+          gemini-helium: 100
+          gemini-3.8-flash: 100

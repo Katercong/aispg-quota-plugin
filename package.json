@@ -1,0 +1,36 @@
+{
+  "name": "dsh-aispg-quota-widget",
+  "version": "0.2.0",
+  "private": true,
+  "description": "AISPG 每日剩余模型额度监控：读取新版 /api/status，按账号用量估算，支持自动刷新、右栏明细与持久化设置",
+  "type": "module",
+  "main": "index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./common.js": "./lib/common.js",
+    "./widget.js": "./assets/widget.js",
+    "./client": "./client.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  },
+  "files": [
+    "index.mjs",
+    "client.js",
+    "cordis.patch.yml",
+    "lib",
+    "assets/widget.js",
+    "assets/legacy-widget.js",
+    "assets/legacy-index.mjs",
+    "icon.svg",
+    "README.md"
+  ],
+  "icon": "icon.svg",
+  "license": "MIT"
+}
